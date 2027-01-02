@@ -659,10 +659,10 @@ public partial class MainWindow : Window
     private void GoToSetting(object? sender, RoutedEventArgs args) =>
         ScrollToSetting(sender == PlayerLink ? "Roblox Player" : sender == MusicLink ? "Music Player" : sender == PerformanceLink ? "Performance" : "Appearance");
 
-    private double PerformanceAnchor => Math.Clamp((PreferencesView.PerformanceHeading.TranslatePoint(default, Pages)?.Y ?? 0) - 30,
+    private double PerformanceAnchor => Math.Clamp((PreferencesView.PerformanceTarget.TranslatePoint(default, Pages)?.Y ?? 0) - 30,
         0, Math.Max(0, MusicAnchor - 1));
 
-    private double MusicAnchor => Math.Clamp((PreferencesView.MusicHeading.TranslatePoint(default, Pages)?.Y ?? 0) - 30,
+    private double MusicAnchor => Math.Clamp((PreferencesView.MusicTarget.TranslatePoint(default, Pages)?.Y ?? 0) - 30,
         0, Math.Max(0, MaxScroll - 100));
 
     private void TrackSection(bool scrolled)

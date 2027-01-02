@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="using:Machy.Desktop.Views" xmlns:e="using:Machy.Desktop.Expressive"
+             xmlns:vm="using:Machy.Desktop.ViewModels" x:Class="Machy.Desktop.Expressive.AppearanceScene"
+             x:DataType="vm:MainViewModel" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+  <UserControl.Styles>
+    <Style Selector="Window.motion Grid.sky">
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.28"/>
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.36" Easing="CubicEaseOut"/>
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Grid.sky.hidden">
+      <Setter Property="Opacity" Value="0"/><Setter Property="RenderTransform" Value="translateY(14px)"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid>
+    <Viewbox Stretch="Fill">
+      <Canvas Width="600" Height="220">
+        <Path Fill="{DynamicResource ExpressiveSecondaryContainer}"
+              Data="M0 220C115 218 119 55 287 60C395 66 420 -8 600 0V220Z"/>
+        <Path Fill="{DynamicResource ExpressivePrimaryContainer}"
+              Data="M0 220C173 212 205 98 369 133C497 160 505 49 600 57V220Z"/>
+        <Path Fill="{DynamicResource ExpressivePrimary}" Opacity=".22"
+              Data="M0 220C128 217 242 160 362 190C490 202 522 118 600 140V220Z"/>
+      </Canvas>
+    </Viewbox>
+    <Viewbox Stretch="Uniform" HorizontalAlignment="Right" MaxWidth="580" Margin="0,0,10,0">
+      <Canvas Width="556" Height="228">
+        <Grid Classes="sky" Classes.hidden="{Binding Dark}" Width="556" Height="228" ZIndex="1">
+          <Canvas>
+            <e:ContourView Name="Sun" Width="86" Height="86" Canvas.Left="378" Canvas.Top="12"
+                           Fill="{DynamicResource ExpressivePrimary}"/>
+            <Ellipse Width="53" Height="53" Canvas.Left="394.5" Canvas.Top="28.5" Fill="{DynamicResource ExpressivePrimaryContainer}"/>
+            <Path Canvas.Left="411" Canvas.Top="63" Fill="{DynamicResource Surface}"
+                  Data="M1 25C1 14 14 10 23 13C28 -6 59 -4 64 13C81 8 92 19 92 25Q92 30 85 30H7Q1 30 1 25Z"/>
+            <ContentControl Classes="machi wave" Canvas.Left="348" Canvas.Top="80" Height="144" Width="146"/>
+          </Canvas>
+        </Grid>
+        <Grid Classes="sky" Classes.hidden="{Binding !Dark}" Width="556" Height="228" ZIndex="1">
+          <Canvas>
+            <Path Canvas.Left="389" Canvas.Top="23" Fill="{DynamicResource ExpressivePrimary}"
+                  Data="M37 0C16 21 33 54 62 49A33 33 0 1 1 37 0Z"/>
+            <Path Fill="{DynamicResource Ink}" Data="M478 35Q480 46 488 46Q480 47 478 57Q477 47 468 46Q477 46 478 35Z M401 98Q402 106 409 106Q402 107 401 114Q400 107 393 106Q400 106 401 98Z"/>
+            <ContentControl Classes="machi sleep" Canvas.Left="343" Canvas.Top="91" Height="135" Width="186"/>
+          </Canvas>
+        </Grid>
+        <Path Fill="{DynamicResource ExpressivePrimary}" Opacity=".8"
+              Data="M62 50Q63 64 74 65Q63 66 62 80Q61 66 50 65Q61 64 62 50Z M38 79Q39 85 45 86Q39 87 38 93Q37 87 31 86Q37 85 38 79Z M519 99Q520 111 529 112Q520 113 519 125Q518 113 509 112Q518 111 519 99Z"/>
+        <Path Fill="{DynamicResource ExpressivePrimary}" Opacity=".62"
+              Data="M70 195Q41 194 26 160Q50 160 63 180Q40 137 57 119Q73 137 70 174Q76 151 89 149L84 195Z M509 203Q488 182 492 162Q506 164 511 190Q513 147 538 145Q540 166 519 190Q532 179 545 184Q535 199 509 203Z"/>
+        <Border Width="280" Height="148" Canvas.Left="80" Canvas.Top="41" CornerRadius="22" Padding="8"
+                Background="{DynamicResource ExpressiveRail}" BoxShadow="0 6 14 0 #23000000">
+          <Border CornerRadius="14" ClipToBounds="True">
+            <v:ThemePreview Name="Miniature" Family="{Binding CurrentTheme}" Accent="{DynamicResource SolidAccent}"/>
+          </Border>
+        </Border>
+      </Canvas>
+    </Viewbox>
+  </Grid>
+</UserControl>

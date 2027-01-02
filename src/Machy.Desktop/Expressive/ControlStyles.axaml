@@ -1,0 +1,274 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:Machy.Desktop.Views" xmlns:e="using:Machy.Desktop.Expressive">
+  <!-- Keep native ToggleSwitch semantics. Only the moving part owns drag input. -->
+  <Style Selector="ToggleSwitch">
+    <Setter Property="Width" Value="52"/>
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="KnobTransitions" Value="{x:Null}"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent">
+          <Border Classes="focus" CornerRadius="20" Margin="-4,0"/>
+          <Border Height="32" CornerRadius="16" Background="{DynamicResource ExpressiveSecondaryContainer}"
+                  BorderThickness="2" BorderBrush="{DynamicResource Muted}"/>
+          <Border Name="OnTrack" Height="32" CornerRadius="16" Background="{DynamicResource ExpressivePrimary}"/>
+          <Canvas Name="PART_SwitchKnob" Width="20" Height="32" HorizontalAlignment="Left">
+            <e:SwitchThumb Name="PART_MovingKnobs" Width="32" Height="32" Background="Transparent">
+              <Ellipse Name="Halo" Margin="-4" Fill="{DynamicResource ExpressivePrimary}"/>
+              <Border Name="Dot" Width="24" Height="24" CornerRadius="12">
+                <v:Glyph Name="Tick" Kind="Check" Width="18" Height="18" Foreground="{DynamicResource ExpressivePrimary}"/>
+              </Border>
+            </e:SwitchThumb>
+          </Canvas>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ToggleSwitch /template/ Border#OnTrack, ToggleSwitch /template/ v|Glyph#Tick, ToggleSwitch /template/ Ellipse#Halo">
+    <Setter Property="Opacity" Value="0"/>
+  </Style>
+  <Style Selector="ToggleSwitch:checked /template/ Border#OnTrack, ToggleSwitch:checked /template/ v|Glyph#Tick">
+    <Setter Property="Opacity" Value="1"/>
+  </Style>
+  <Style Selector="ToggleSwitch:pointerover /template/ Ellipse#Halo"><Setter Property="Opacity" Value=".13"/></Style>
+  <Style Selector="ToggleSwitch /template/ Border#Dot">
+    <Setter Property="Background" Value="{DynamicResource Secondary}"/>
+    <Setter Property="RenderTransform" Value="scale(.67)"/>
+  </Style>
+  <Style Selector="ToggleSwitch:checked /template/ Border#Dot">
+    <Setter Property="Background" Value="{DynamicResource ExpressiveOnPrimary}"/>
+    <Setter Property="RenderTransform" Value="scale(1)"/>
+  </Style>
+  <Style Selector="ToggleSwitch:pressed /template/ Border#Dot, ToggleSwitch:dragging /template/ Border#Dot">
+    <Setter Property="RenderTransform" Value="scale(1.16)"/>
+  </Style>
+  <Style Selector="Window.motion ToggleSwitch:not(:dragging) /template/ e|SwitchThumb">
+    <Setter Property="Animate" Value="True"/>
+  </Style>
+  <Style Selector="Window.motion ToggleSwitch /template/ Border#Dot">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.14"/>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.17" Easing="CubicEaseOut"/>
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <!-- The 14-unit thumb reserves a gap without shrinking the drag target. -->
+  <Style Selector="Slider:horizontal">
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent">
+          <Border Classes="focus" CornerRadius="14" Margin="-4,0"/>
+          <Track Name="PART_Track" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}" IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="PART_DecreaseButton" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <RepeatButton.Template>
+                  <ControlTemplate>
+                    <Border Background="Transparent">
+                      <Border Height="14" CornerRadius="7,2,2,7" Background="{DynamicResource ExpressivePrimary}"/>
+                    </Border>
+                  </ControlTemplate>
+                </RepeatButton.Template>
+              </RepeatButton>
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="PART_IncreaseButton" Focusable="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <RepeatButton.Template>
+                  <ControlTemplate>
+                    <Border Background="Transparent" ClipToBounds="True">
+                      <Border Height="14" CornerRadius="2,7,7,2" Background="{DynamicResource ExpressivePrimaryContainer}">
+                        <Ellipse Width="4" Height="4" Fill="{DynamicResource ExpressivePrimary}" HorizontalAlignment="Right" Margin="0,0,5,0"/>
+                      </Border>
+                    </Border>
+                  </ControlTemplate>
+                </RepeatButton.Template>
+              </RepeatButton>
+            </Track.IncreaseButton>
+            <Thumb Name="thumb" Width="14" Height="40" Focusable="False">
+              <Thumb.Template>
+                <ControlTemplate>
+                  <Grid Background="Transparent">
+                    <Border Name="Handle" Width="5" Height="32" CornerRadius="2.5" Background="{DynamicResource ExpressivePrimary}"/>
+                  </Grid>
+                </ControlTemplate>
+              </Thumb.Template>
+            </Thumb>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Slider:horizontal /template/ RepeatButton">
+    <Setter Property="Padding" Value="0"/><Setter Property="MinWidth" Value="0"/>
+  </Style>
+  <Style Selector="Window.motion Slider /template/ Thumb /template/ Border#Handle">
+    <Setter Property="Transitions">
+      <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.14" Easing="CubicEaseOut"/></Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Slider:pointerover /template/ Thumb /template/ Border#Handle">
+    <Setter Property="RenderTransform" Value="scale(1.35,1.12)"/>
+  </Style>
+  <Style Selector="Slider /template/ Thumb:pressed /template/ Border#Handle">
+    <Setter Property="RenderTransform" Value="scale(.7,1.2)"/>
+  </Style>
+
+  <Style Selector="ComboBox">
+    <Setter Property="Width" Value="210"/>
+    <Setter Property="Height" Value="44"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="Background" Value="{DynamicResource ExpressiveSecondaryContainer}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="CornerRadius" Value="14"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid>
+          <Border CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}"
+                  BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" Padding="14,0,12,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBlock Text="{TemplateBinding SelectionBoxItem}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+              <v:Glyph Grid.Column="1" Kind="Down" Width="18" Height="18" Name="Arrow"/>
+            </Grid>
+          </Border>
+          <Popup Name="PART_Popup" IsLightDismissEnabled="True" ShouldUseOverlayLayer="True"
+                 Placement="BottomEdgeAlignedRight" HorizontalOffset="9"
+                 IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}">
+            <e:ChoiceSurface MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                             MaxWidth="380" Margin="9,5,9,13" BoxShadow="0 4 10 0 #26000000"
+                             BorderThickness="1" BorderBrush="{DynamicResource Line}"
+                             CornerRadius="24" Padding="7" Background="{DynamicResource ExpressiveSurface}">
+              <Grid>
+                <e:ChoiceList MaxHeight="{TemplateBinding MaxDropDownHeight}" HorizontalScrollBarVisibility="Disabled">
+                  <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+                </e:ChoiceList>
+                <v:ScrollEdges/>
+              </Grid>
+            </e:ChoiceSurface>
+          </Popup>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ComboBox:pointerover, ComboBox:dropdownopen">
+    <Setter Property="Background" Value="{DynamicResource ExpressivePrimaryContainer}"/>
+  </Style>
+  <Style Selector="ComboBox:dropdownopen, ComboBox:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource ExpressivePrimary}"/>
+  </Style>
+  <Style Selector="ComboBox:dropdownopen"><Setter Property="CornerRadius" Value="9"/></Style>
+  <Style Selector="ComboBoxItem">
+    <Setter Property="MinHeight" Value="44"/>
+    <Setter Property="Padding" Value="14,8"/>
+  </Style>
+  <Style Selector="ComboBoxItem /template/ Border"><Setter Property="CornerRadius" Value="16"/></Style>
+  <Style Selector="ComboBoxItem:pointerover, ComboBoxItem:focus-visible">
+    <Setter Property="Background" Value="{DynamicResource ExpressiveSecondaryContainer}"/>
+  </Style>
+  <Style Selector="ComboBoxItem:selected">
+    <Setter Property="Background" Value="{DynamicResource ExpressivePrimaryContainer}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+  </Style>
+  <Style Selector="Window.motion ComboBox">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15"/>
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.11"/>
+        <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.18" Easing="CubicEaseOut"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Window.motion ComboBoxItem">
+    <Setter Property="Transitions"><Transitions><BrushTransition Property="Background" Duration="0:0:0.12"/></Transitions></Setter>
+  </Style>
+  <Style Selector="Window.motion ComboBox /template/ v|Glyph#Arrow">
+    <Setter Property="Transitions">
+      <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.21" Easing="CubicEaseOut"/></Transitions>
+    </Setter>
+  </Style>
+
+  <!-- Connected groups keep a fixed hit area while the selected segment opens into a pill. -->
+  <Style Selector="RadioButton.segment, RadioButton.sample">
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent">
+          <ContentPresenter Name="Face" Background="{TemplateBinding Background}" Content="{TemplateBinding Content}"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                            BorderThickness="2" BorderBrush="{TemplateBinding BorderBrush}"
+                            CornerRadius="{TemplateBinding CornerRadius}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RadioButton.segment">
+    <Setter Property="Height" Value="48"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Background" Value="{DynamicResource ExpressiveSecondaryContainer}"/>
+    <Setter Property="CornerRadius" Value="7"/>
+  </Style>
+  <Style Selector="RadioButton.segment.first"><Setter Property="CornerRadius" Value="24,7,7,24"/></Style>
+  <Style Selector="RadioButton.segment.last"><Setter Property="CornerRadius" Value="7,24,24,7"/></Style>
+  <Style Selector="RadioButton.sample">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="CornerRadius" Value="16"/>
+  </Style>
+  <Style Selector="RadioButton.sample:pointerover, RadioButton.sample:checked">
+    <Setter Property="Background" Value="{DynamicResource ExpressiveSecondaryContainer}"/>
+  </Style>
+  <Style Selector="RadioButton.segment:pointerover, RadioButton.sample:checked:pointerover">
+    <Setter Property="Background" Value="{DynamicResource ExpressivePrimaryContainer}"/>
+  </Style>
+  <Style Selector="RadioButton.segment:checked">
+    <Setter Property="Background" Value="{DynamicResource ExpressivePrimary}"/>
+    <Setter Property="Foreground" Value="{DynamicResource ExpressiveOnPrimary}"/>
+    <Setter Property="CornerRadius" Value="24"/>
+  </Style>
+  <Style Selector="RadioButton.segment:pressed"><Setter Property="CornerRadius" Value="11"/></Style>
+  <Style Selector="RadioButton.segment:focus-visible, RadioButton.sample:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource Ink}"/>
+  </Style>
+  <Style Selector="RadioButton.segment:checked:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource ExpressiveOnPrimary}"/></Style>
+  <Style Selector="Window.motion RadioButton.segment, Window.motion RadioButton.sample">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.17"/>
+        <BrushTransition Property="BorderBrush" Duration="0:0:0.11"/>
+        <BrushTransition Property="Foreground" Duration="0:0:0.14"/>
+        <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.23" Easing="CubicEaseOut"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Window.motion RadioButton /template/ ContentPresenter#Face">
+    <Setter Property="Transitions">
+      <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.16" Easing="CubicEaseOut"/></Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Window.motion RadioButton:pointerover /template/ ContentPresenter#Face"><Setter Property="RenderTransform" Value="scale(1.025)"/></Style>
+  <Style Selector="Window.motion RadioButton:pressed /template/ ContentPresenter#Face"><Setter Property="RenderTransform" Value="scale(.94)"/></Style>
+  <Style Selector="ToggleSwitch, Slider:horizontal, ComboBox, RadioButton.segment, RadioButton.sample">
+    <Setter Property="FocusAdorner" Value="{x:Null}"/>
+  </Style>
+  <Style Selector="Border.focus">
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Ink}"/>
+    <Setter Property="Opacity" Value="0"/>
+  </Style>
+  <Style Selector="ToggleSwitch:focus-visible /template/ Border.focus, Slider:focus-visible /template/ Border.focus"><Setter Property="Opacity" Value="1"/></Style>
+  <Style Selector="ToggleSwitch:disabled, Slider:disabled"><Setter Property="Opacity" Value=".43"/></Style>
+  <Style Selector="Window.motion ToggleSwitch, Window.motion Slider, Window.motion ToggleSwitch /template/ Border#OnTrack,
+                   Window.motion ToggleSwitch /template/ v|Glyph#Tick, Window.motion ToggleSwitch /template/ Ellipse#Halo,
+                   Window.motion ToggleSwitch /template/ Border.focus, Window.motion Slider /template/ Border.focus">
+    <Setter Property="Transitions"><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.14"/></Transitions></Setter>
+  </Style>
+</Styles>

@@ -32,7 +32,7 @@ dotnet publish src/Machy.Desktop -c Release -r win-x64 --self-contained true -p:
 artifacts/expressive/Machy.exe --expressive-preview
 ```
 
-Launching without the argument opens Machy UI. Normal Release builds ignore the argument. The preview is per process and uses the same settings, profiles, launch services and navigation history. Changes to settings in the preview are real. The preview covers the rail, About, Home and Game Details, including its public server browser.
+Launching without the argument opens Machy UI. Normal Release builds ignore the argument. The preview is per process and uses the same settings, profiles, launch services and navigation history. Changes to settings in the preview are real. The preview covers the rail, About, Home, Game Details with its public server browser, and Settings.
 
 The preview uses Avalonia's Skia renderer. The 35 Material outlines come from [AndroidX MaterialShapes](https://developer.android.com/reference/kotlin/androidx/compose/material3/MaterialShapes) via Compose Multiplatform Desktop. The Apache 2.0 attribution and source version are in `Expressive/MaterialContours.cs`. To regenerate the data on Linux with JDK 21, run `scripts/export-material-contours.sh`. Building and running the app require no JVM.
 
@@ -49,6 +49,12 @@ Game Details loads on first use and borrows the decoded gallery from the shared 
 - Move through the gallery using the arrows, a horizontal drag, a horizontal swipe or Shift + wheel. With a gallery button focused, use Left and Right. Expand the image and restore it. Try a game with a single image and retry when artwork is unavailable.
 - Choose a launch profile, pin the game and set a rating. Reopen the page to check the saved rating. Select the same star to clear it.
 - Open Servers. Compare the sort options, toggle Exclude full servers and check Refresh. Show All gives the list its own scroll area and loads additional results near the end. Check that full instances cannot be joined and that Back restores the library position.
+
+Settings loads its Expressive presentation on first visit. The page opts into `Expressive/ControlStyles.axaml` locally. This keeps the native switch, radio group, slider and combo box input and automation behavior. The two interfaces share preference commands, the font list, the backdrop preview and the music settings bindings.
+
+- Open Settings and change Light, Dark and System. Watch Machi and the miniature while changing themes. Reverse the preview with the arrows. Switch to Mono and back to check that the highlight returns.
+- Drag Motion blur and adjust it with the arrow keys. Test the shortcut and font menus with F4, Escape, the mouse and a trackpad. Check that scrolling a long menu leaves the page in place.
+- Use each Settings rail destination. Try the Performance mode switch and check that your original motion settings return when you turn it off. Check the music controls and Roblox Player actions at minimum width, then restart in Machy UI and verify the saved preferences.
 
 Headless tests check the trajectories and rendered controls. Collect cold and warm frame times on a high-refresh Windows display before choosing a renderer for later screens. At 240 Hz each frame has about 4.17 ms.
 
