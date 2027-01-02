@@ -1,0 +1,99 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:e="using:Machy.Desktop.Expressive" xmlns:v="using:Machy.Desktop.Views">
+  <Style Selector="Button.glass.round">
+    <Setter Property="Width" Value="44"/><Setter Property="Padding" Value="0"/>
+  </Style>
+  <Style Selector="Button.glass.pinned">
+    <Setter Property="Background" Value="{DynamicResource CoverAction}"/>
+    <Setter Property="Foreground" Value="{DynamicResource CoverInk}"/>
+  </Style>
+  <Style Selector="Button.glass.pinned:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource CoverInk}"/>
+  </Style>
+  <Style Selector="Button.side, Button.side:pointerover">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Margin" Value="0,58"/>
+  </Style>
+  <Style Selector="Border.disc">
+    <Setter Property="Height" Value="44"/><Setter Property="Width" Value="44"/>
+    <Setter Property="CornerRadius" Value="22"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Background" Value="#AB101118"/>
+  </Style>
+  <Style Selector="Window.motion Border.disc">
+    <Setter Property="Transitions">
+      <Transitions>
+        <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.19" Easing="CubicEaseOut"/>
+        <BrushTransition Property="Background" Duration="0:0:0.16"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.side:pointerover Border.disc, Button.side:focus-visible Border.disc">
+    <Setter Property="CornerRadius" Value="14"/>
+    <Setter Property="Background" Value="#EE101118"/>
+  </Style>
+  <Style Selector="Button.side:focus-visible Border.disc">
+    <Setter Property="BorderBrush" Value="White"/>
+  </Style>
+  <Style Selector="Button.tonal.servers">
+    <Setter Property="Height" Value="64"/>
+    <Setter Property="CornerRadius" Value="32"/>
+    <Setter Property="Background" Value="{DynamicResource ExpressiveSurface}"/>
+  </Style>
+  <Style Selector="Button.tonal.servers:pointerover">
+    <Setter Property="CornerRadius" Value="20"/>
+    <Setter Property="Background" Value="{DynamicResource ExpressiveSecondaryContainer}"/>
+  </Style>
+  <Style Selector="Button.tonal.servers.open">
+    <Setter Property="CornerRadius" Value="18"/>
+    <Setter Property="Background" Value="{DynamicResource ExpressivePrimaryContainer}"/>
+  </Style>
+  <Style Selector="Window.motion v|Glyph.more">
+    <Setter Property="Transitions">
+      <Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" Easing="CubicEaseOut"/></Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.open v|Glyph.more"><Setter Property="RenderTransform" Value="rotate(180deg)"/></Style>
+  <Style Selector="TextBlock#PickerLabel"><Setter Property="MaxWidth" Value="120"/></Style>
+  <Style Selector="e|GameDetailsPage.compact Button.servers"><Setter Property="Height" Value="52"/></Style>
+  <Style Selector="Border.stat">
+    <Setter Property="Background" Value="{DynamicResource ExpressiveSurface}"/>
+    <Setter Property="Padding" Value="22,16"/>
+  </Style>
+  <Style Selector="TextBlock.figure">
+    <Setter Property="FontSize" Value="23"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="LetterSpacing" Value="-.5"/>
+  </Style>
+  <Style Selector="e|GameDetailsPage.compact Border.stat"><Setter Property="Padding" Value="12,13"/></Style>
+  <Style Selector="Button.star">
+    <Setter Property="Width" Value="38"/><Setter Property="Height" Value="38"/>
+    <Setter Property="CornerRadius" Value="19"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Secondary}"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style Selector="Window.motion Button.star">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15"/>
+        <BrushTransition Property="Foreground" Duration="0:0:0.15"/>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.13"/>
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.star.lit, Button.star:pointerover">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+  </Style>
+  <Style Selector="Button.star:pointerover, Button.star:focus-visible">
+    <Setter Property="Background" Value="{DynamicResource ExpressiveSecondaryContainer}"/>
+  </Style>
+  <Style Selector="Button.star:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource Ink}"/></Style>
+</Styles>

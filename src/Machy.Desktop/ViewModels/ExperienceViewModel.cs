@@ -94,13 +94,17 @@ public sealed partial class ExperienceViewModel : ObservableObject, IDisposable
     internal GameCard SourceCard => _source;
     public long Place => _source.Game.PlaceId;
     public IImage? Cover => _gallery.ElementAtOrDefault(_index) ?? _source.Cover;
+    // Borrow the decoded artwork for this render only. The gallery owns its lifetime.
+    internal IImage? RelativeImage(int offset) => _gallery.Count == 0 ? Cover :
+        _gallery[(_index + offset % _gallery.Count + _gallery.Count) % _gallery.Count];
     public bool MissingArt => Cover == null;
     public IRelayCommand? Website { get; init; }
     public IRelayCommand Back { get; }
     public IRelayCommand Pin { get; }
     public Task Pending { get; private set; } = Task.CompletedTask;
 
-    [ObservableProperty] private string _pinLabel;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(PinLabel))] private bool _isPinned;
+    public string PinLabel => IsPinned ? "Unpin" : "Pin";
     [ObservableProperty] private string _name;
     [ObservableProperty] private string _byline;
     [ObservableProperty] private string _description = "";
@@ -122,9 +126,9 @@ public sealed partial class ExperienceViewModel : ObservableObject, IDisposable
         Browser = new(service, Place, join);
         _name = source.Name;
         _byline = source.Game.Genre;
-        _pinLabel = pinned() ? "Unpin" : "Pin";
+        _isPinned = pinned();
         Back = new RelayCommand(back);
-        Pin = new RelayCommand(() => { pin(Name); PinLabel = pinned() ? "Unpin" : "Pin"; });
+        Pin = new RelayCommand(() => { pin(Name); IsPinned = pinned(); });
         if (source.Details != null) Apply(source.Details);
     }
 

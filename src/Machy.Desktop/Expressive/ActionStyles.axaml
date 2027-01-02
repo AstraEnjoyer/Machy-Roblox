@@ -72,14 +72,14 @@
     <Setter Property="Height" Value="48"/><Setter Property="Width" Value="64"/>
     <Setter Property="CornerRadius" Value="20"/>
   </Style>
-  <Style Selector="e|HomeStage.compact Button.join, e|HomeStage.compact Button.profilePicker">
+  <Style Selector="e|HomeStage.compact Button.join, e|HomeStage.compact Button.profilePicker, e|GameDetailsPage.compact Button.join, e|GameDetailsPage.compact Button.profilePicker">
     <Setter Property="Height" Value="52"/><Setter Property="Padding" Value="15,0"/>
     <Setter Property="MinWidth" Value="114"/><Setter Property="FontSize" Value="15"/>
   </Style>
   <Style Selector="e|HomeStage.compact Button#Details">
     <Setter Property="Width" Value="52"/><Setter Property="Height" Value="52"/>
   </Style>
-  <Style Selector="e|HomeStage.compact TextBlock#PickerLabel"><Setter Property="MaxWidth" Value="106"/></Style>
+  <Style Selector="e|HomeStage.compact TextBlock#PickerLabel, e|GameDetailsPage.compact TextBlock#PickerLabel"><Setter Property="MaxWidth" Value="106"/></Style>
   <Style Selector="e|HomeStage.narrow Border.neighbor"><Setter Property="IsVisible" Value="False"/></Style>
   <Style Selector="e|HomeStage.narrow Button.preview">
     <Setter Property="Width" Value="44"/><Setter Property="Height" Value="44"/><Setter Property="Padding" Value="0"/>

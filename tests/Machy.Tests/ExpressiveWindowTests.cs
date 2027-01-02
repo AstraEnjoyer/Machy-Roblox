@@ -15,7 +15,7 @@ using Machy.Desktop.Views;
 
 namespace Machy.Tests;
 
-public class ExpressiveWindowTests : Fixture
+public partial class ExpressiveWindowTests : Fixture
 {
     [AvaloniaFact]
     public async Task HomeKeepsTheSelectedGameProfileAndArtTogether()

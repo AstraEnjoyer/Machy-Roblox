@@ -1,0 +1,160 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="using:Machy.Desktop.Views" xmlns:e="using:Machy.Desktop.Expressive"
+             xmlns:vm="using:Machy.Desktop.ViewModels" x:Class="Machy.Desktop.Expressive.GameDetailsPage"
+             x:DataType="vm:ExperienceViewModel">
+  <UserControl.Styles>
+    <StyleInclude Source="/Expressive/ActionStyles.axaml"/>
+    <StyleInclude Source="/Expressive/DetailsStyles.axaml"/>
+  </UserControl.Styles>
+  <StackPanel Name="Body" Spacing="22">
+    <Grid Name="Gallery" Height="350" KeyDown="GalleryKey">
+      <Border Name="Placeholder" Background="{DynamicResource ExpressiveSurface}" CornerRadius="36" ClipToBounds="True">
+        <Grid>
+          <v:Skeleton IsVisible="{Binding Loading}"/>
+          <StackPanel Orientation="Horizontal" Spacing="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Viewbox Name="Rest" Width="192" IsHitTestVisible="False">
+              <Grid Width="290" Height="290">
+                <e:ContourView Name="Cushion" Fill="{DynamicResource ExpressivePrimaryContainer}"/>
+                <ContentControl Classes="machi sleep" Width="244" Height="180" AutomationProperties.Name="Machi sleeping"/>
+              </Grid>
+            </Viewbox>
+            <StackPanel Spacing="12" VerticalAlignment="Center" MaxWidth="232">
+              <TextBlock Name="Hint" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap"/>
+              <Button Name="Retry" Classes="tonal" Content="Try again" Command="{Binding LoadCommand}"
+                      HorizontalAlignment="Left" IsVisible="{Binding !Loading}"/>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <e:ArtworkCarousel Name="Strip" AutomationProperties.Name="{Binding Name}"/>
+      <Grid Name="Overlay">
+        <Button Name="Back" Classes="glass round" HorizontalAlignment="Left" VerticalAlignment="Top"
+                Command="{Binding Back}" AutomationProperties.Name="Back from game" ToolTip.Tip="Back  ·  Esc">
+          <v:Glyph Kind="Arrow" RenderTransform="rotate(180deg)"/>
+        </Button>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Spacing="8">
+          <Button Classes="glass round" Command="{Binding Website}" AutomationProperties.Name="View on Roblox"
+                  IsVisible="{Binding Website, Converter={x:Static ObjectConverters.IsNotNull}}" ToolTip.Tip="View on Roblox">
+            <v:Glyph Kind="External"/>
+          </Button>
+          <Button Name="Pin" Classes="glass" Classes.pinned="{Binding IsPinned}" Command="{Binding Pin}" AutomationProperties.Name="{Binding PinLabel}"
+                  ToolTip.Tip="Pin or unpin in Quick Play">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <v:Glyph Kind="Bolt" Filled="{Binding IsPinned}" Width="18" Height="18"/>
+              <TextBlock Text="{Binding PinLabel}" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+        <Border Background="#CC101118" CornerRadius="18" Padding="14,10" HorizontalAlignment="Center"
+                VerticalAlignment="Bottom" IsVisible="{Binding HasGallery}" IsHitTestVisible="False">
+          <v:SlideMeter Height="7" Foreground="White" Position="{Binding ImagePosition}" AutomationProperties.Name="{Binding Counter}"/>
+        </Border>
+        <Button Name="Zoom" Classes="glass round" IsVisible="{Binding !MissingArt}"
+                VerticalAlignment="Bottom" HorizontalAlignment="Right" Click="ToggleZoom">
+          <Path Name="ZoomIcon" Width="18" Height="18" Stretch="Uniform" Stroke="White" StrokeThickness="2"
+                StrokeLineCap="Round" StrokeJoin="Round"/>
+        </Button>
+      </Grid>
+      <Button Name="Previous" Classes="side" HorizontalAlignment="Left" Command="{Binding PreviousImageCommand}"
+              IsVisible="{Binding HasGallery}" ToolTip.Tip="Previous image" AutomationProperties.Name="Previous game image">
+        <Border Classes="disc"><v:Glyph Kind="Chevron" RenderTransform="rotate(180deg)"/></Border>
+      </Button>
+      <Button Name="Next" Classes="side" HorizontalAlignment="Right" Command="{Binding NextImageCommand}"
+              IsVisible="{Binding HasGallery}" ToolTip.Tip="Next image" AutomationProperties.Name="Next game image">
+        <Border Classes="disc"><v:Glyph Kind="Chevron"/></Border>
+      </Button>
+    </Grid>
+
+    <Grid Name="Heading" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="18">
+      <StackPanel Name="Identity" Spacing="5" VerticalAlignment="Center">
+        <TextBlock Name="Title" Text="{Binding Name}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                   MaxLines="2" ToolTip.Tip="{Binding Name}" FontWeight="Bold"/>
+        <TextBlock Classes="sub" Text="{Binding Byline}" FontSize="15" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Byline}"/>
+      </StackPanel>
+      <StackPanel Name="Actions" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+        <Button Name="Play" Classes="join" Command="{Binding PlayCommand}" AutomationProperties.Name="Play experience">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Path Classes="playIcon" Data="M1 2Q1 -1 4 1L15 7Q17 8 15 9L4 15Q1 17 1 14Z"/>
+            <TextBlock Text="Play" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <v:LaunchPicker Name="Selector" DataContext="{Binding $parent[v:MainWindow].DataContext}"/>
+        <Button Name="Servers" Classes="tonal servers" Classes.open="{Binding ShowServers}" Command="{Binding ToggleServersCommand}"
+                Margin="9,0,0,0" AutomationProperties.Name="Public servers">
+          <StackPanel Orientation="Horizontal" Spacing="9">
+            <v:Glyph Kind="Layers" Filled="{Binding ShowServers}"/>
+            <TextBlock Text="Servers" VerticalAlignment="Center"/>
+            <v:Glyph Classes="more" Kind="Down" Width="17" Height="17"/>
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+    <StackPanel>
+      <v:ServerPanel Name="Drawer" Expanded="{Binding ShowServers}">
+        <e:ServerShelf Name="Shelf" DataContext="{Binding Browser}" Margin="0,0,0,22"/>
+      </v:ServerPanel>
+      <Grid Name="Stats" ColumnDefinitions="*,*,*,*" ColumnSpacing="5">
+      <Border Grid.Column="0" Classes="stat" CornerRadius="28,8,8,28">
+        <StackPanel Spacing="6">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <v:Glyph Kind="Playing" Width="17" Height="17" Foreground="{DynamicResource Accent}"/>
+            <TextBlock Classes="sub" Text="Playing now" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly" Height="28">
+            <v:RollingText Classes="figure" Text="{Binding Playing}" ToolTip.Tip="{Binding Playing}"/>
+          </Viewbox>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Classes="stat" CornerRadius="8">
+        <StackPanel Spacing="6">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <v:Glyph Kind="Visits" Width="17" Height="17" Foreground="{DynamicResource Accent}"/>
+            <TextBlock Classes="sub" Text="Visits" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly" Height="28">
+            <v:RollingText Classes="figure" Text="{Binding Visits}" ToolTip.Tip="{Binding Visits}"/>
+          </Viewbox>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Classes="stat" CornerRadius="8">
+        <StackPanel Spacing="6">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <v:Glyph Kind="Star" Width="17" Height="17" Foreground="{DynamicResource Accent}"/>
+            <TextBlock Classes="sub" Text="Favourites" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly" Height="28">
+            <v:RollingText Classes="figure" Text="{Binding Favorites}" ToolTip.Tip="{Binding Favorites}"/>
+          </Viewbox>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="3" Classes="stat" CornerRadius="8,28,28,8">
+        <StackPanel Spacing="6">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <v:Glyph Kind="Players" Width="17" Height="17" Foreground="{DynamicResource Accent}"/>
+            <TextBlock Classes="sub" Text="Server size" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Viewbox HorizontalAlignment="Left" StretchDirection="DownOnly" Height="28">
+            <v:RollingText Classes="figure" Text="{Binding Capacity}" ToolTip.Tip="{Binding Capacity}"/>
+          </Viewbox>
+        </StackPanel>
+      </Border>
+      </Grid>
+    </StackPanel>
+    <Grid Name="Notice" ColumnDefinitions="*,Auto" IsVisible="False">
+      <v:RollingText Classes="sub" Text="{Binding Status}" VerticalAlignment="Center"/>
+      <Button Grid.Column="1" Classes="tonal" Content="Retry" Command="{Binding LoadCommand}" IsVisible="{Binding !Loading}"/>
+    </Grid>
+    <StackPanel Name="About" Spacing="14" Margin="4,0">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="About" FontWeight="Bold" FontSize="26" LetterSpacing="-.6" VerticalAlignment="Center"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+          <TextBlock Classes="sub" Text="Your rating" VerticalAlignment="Center"/>
+          <StackPanel Name="Rating" Orientation="Horizontal" Spacing="2"/>
+        </StackPanel>
+      </Grid>
+      <SelectableTextBlock Text="{Binding Description}" TextWrapping="Wrap" FontSize="15" LineHeight="24"
+                           Foreground="{DynamicResource Ink}" IsVisible="{Binding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+      <TextBlock Classes="sub" Text="{Binding Dates}" TextWrapping="Wrap"/>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

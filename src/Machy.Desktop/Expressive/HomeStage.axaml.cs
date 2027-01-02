@@ -28,9 +28,7 @@ public partial class HomeStage : UserControl
     public HomeStage()
     {
         InitializeComponent();
-        if (Selector.Picker.Flyout is Flyout profiles)
-            profiles.FlyoutPresenterClasses.Add("expressiveProfiles");
-        _ = new WheelMotion(Selector.ProfileList, () => DataContext is MainViewModel { ReducedMotion: false });
+        Selector.UseExpressiveMenu();
         Moon.SetOutline(Contours.Eligible.Single(x => x.Name == "Cookie9Sided").Points);
         Moon.Angle = -11;
         Badge.SetOutline(Contours.Eligible.Single(x => x.Name == "Flower").Points);
@@ -124,9 +122,7 @@ public partial class HomeStage : UserControl
 
         var tone = _mono ? Colors.White : ArtworkColor.For(bitmap, _accent);
         _selected?.Tint(_mono ? Colors.Black : tone);
-        // Keep the action pale and its ink dark regardless of artwork brightness.
-        static byte Light(byte channel, byte accent) => (byte)Math.Round(145 + .35 * channel + .08 * accent);
-        var action = _mono ? Colors.White : Color.FromRgb(Light(tone.R, _accent.R), Light(tone.G, _accent.G), Light(tone.B, _accent.B));
+        var action = _mono ? Colors.White : ArtworkColor.Action(tone, _accent);
         Resources["CoverAction"] = new SolidColorBrush(action);
         Resources["CoverInk"] = MainWindow.Contrast(action);
     }

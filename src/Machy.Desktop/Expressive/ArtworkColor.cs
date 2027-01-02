@@ -16,6 +16,15 @@ internal sealed class ArtworkColor
     internal static Color For(Bitmap bitmap, Color fallback) =>
         Samples.GetValue(bitmap, static image => new ArtworkColor(image)).Tone ?? fallback;
 
+    internal static Color Action(Color tone, Color accent, bool darkSurface = true)
+    {
+        // Keep the button distinct from the surface even on a bright cover.
+        byte Mix(byte channel, byte tint) => (byte)Math.Round(darkSurface
+            ? 145 + .35 * channel + .08 * tint
+            : .42 * channel + .04 * tint);
+        return Color.FromRgb(Mix(tone.R, accent.R), Mix(tone.G, accent.G), Mix(tone.B, accent.B));
+    }
+
     private ArtworkColor(Bitmap image)
     {
         // Prefer bright, saturated regions over sky haze, white lettering and

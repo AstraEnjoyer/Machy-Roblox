@@ -39,6 +39,22 @@ public partial class MainWindow
             var copy = new RenderTargetBitmap(new PixelSize(288, 162));
             using (var context = copy.CreateDrawingContext())
                 context.DrawImage(cover, new Rect(0, 0, 288, 162));
+            if (ExpressivePreview != null && !_model.ReducedMotion &&
+                _previousScene != null && _scene != null && SceneImage.Opacity < 1)
+            {
+                // Retarget the backdrop from the visible blend, keeping the
+                // two blur layers even when the gallery reverses repeatedly.
+                var blend = new RenderTargetBitmap(_scene.PixelSize);
+                using (var context = blend.CreateDrawingContext())
+                {
+                    var bounds = new Rect(blend.Size);
+                    context.DrawImage(_previousScene, bounds);
+                    using (context.PushOpacity(SceneImage.Opacity)) context.DrawImage(_scene, bounds);
+                }
+                SceneImage.Source = null;
+                _scene.Dispose();
+                _scene = blend;
+            }
             ReleasePrevious();
             PreviousScene.Source = _previousScene = _scene;
             SceneImage.Source = _scene = copy;

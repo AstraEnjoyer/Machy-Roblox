@@ -198,6 +198,7 @@ public partial class MainWindow : Window
                 if (model.ReducedMotion)
                 {
                     StopScrolling();
+                    ExperienceView.Details?.Strip.Finish();
                     Motion.AnimateSearch(model.Search.IsOpen);
                     _navigation.PositionPage();
                 }
@@ -649,6 +650,7 @@ public partial class MainWindow : Window
         {
             ExpressivePreview.AddRoles(targets, ((ISolidColorBrush)palette.Surface).Color, solid, ink);
             HomeView.Stage?.ApplyTheme(ink, _model.Mono);
+            ExperienceView.Details?.ApplyTheme(ink, _model.Mono, dark);
         }
         FadePalette(targets);
         Desktops.SyncTheme();

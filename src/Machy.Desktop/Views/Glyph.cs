@@ -17,8 +17,10 @@ public class Glyph : Control
     public IBrush? Foreground { get => GetValue(ForegroundProperty); set => SetValue(ForegroundProperty, value); }
     public string Kind { get => GetValue(KindProperty); set => SetValue(KindProperty, value); }
 
+    private const string RatingStar = "M12 2L15.2 8.5L22 9.5L17 14.4L18.2 21.4L12 18L5.8 21.4L7 14.4L2 9.5L8.8 8.5Z";
     private static readonly Dictionary<string, StreamGeometry> Icons = new Dictionary<string, string>
     {
+        ["Rating"] = RatingStar,
         ["Players"] = "M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M4 21V19Q4 14 12 14Q20 14 20 19V21Z",
         ["Visits"] = "M2 12Q12 -3 22 12Q12 27 2 12Z M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0",
         ["Widgets"] = "M3 5Q3 3 5 3H8Q10 3 10 5V8Q10 10 8 10H5Q3 10 3 8Z M14 5Q14 3 16 3H19Q21 3 21 5V8Q21 10 19 10H16Q14 10 14 8Z M3 16Q3 14 5 14H8Q10 14 10 16V19Q10 21 8 21H5Q3 21 3 19Z M14 17.5H21M17.5 14V21",
@@ -64,6 +66,7 @@ public class Glyph : Control
     // Closed paths with negative space keep hands, facets and counters legible at 20 px.
     private static readonly Dictionary<string, StreamGeometry> Solid = new Dictionary<string, string>
     {
+        ["Rating"] = RatingStar,
         ["Home"] = "M2 10Q2 9 3 8.3L10.7 2.3Q12 1.4 13.3 2.3L21 8.3Q22 9 22 10V19Q22 22 19 22H14.4V15H9.6V22H5Q2 22 2 19Z",
         ["Layers"] = "M1 7L12 1.5L23 7L12 12.5Z M1 12L4.5 10.3L12 14L19.5 10.3L23 12L12 17.5Z M1 17L4.5 15.3L12 19L19.5 15.3L23 17L12 22.5Z",
         ["Monitor"] = "M4 2.5H20Q23 2.5 23 5.5V15Q23 18 20 18H13.5V20H17V22H7V20H10.5V18H4Q1 18 1 15V5.5Q1 2.5 4 2.5Z M10 14H14V15.5H10Z",

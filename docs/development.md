@@ -32,7 +32,7 @@ dotnet publish src/Machy.Desktop -c Release -r win-x64 --self-contained true -p:
 artifacts/expressive/Machy.exe --expressive-preview
 ```
 
-Launching without the argument opens Machy UI. Normal Release builds ignore the argument. The preview is per process and uses the same settings, profiles, launch services and navigation history. Changes to settings in the preview are real. The preview covers the rail, About and Home. Game details still use the shared view.
+Launching without the argument opens Machy UI. Normal Release builds ignore the argument. The preview is per process and uses the same settings, profiles, launch services and navigation history. Changes to settings in the preview are real. The preview covers the rail, About, Home and Game Details, including its public server browser.
 
 The preview uses Avalonia's Skia renderer. The 35 Material outlines come from [AndroidX MaterialShapes](https://developer.android.com/reference/kotlin/androidx/compose/material3/MaterialShapes) via Compose Multiplatform Desktop. The Apache 2.0 attribution and source version are in `Expressive/MaterialContours.cs`. To regenerate the data on Linux with JDK 21, run `scripts/export-material-contours.sh`. Building and running the app require no JVM.
 
@@ -43,6 +43,12 @@ Home uses the same featured games, thumbnail cache, launch commands and library 
 - Start with a cold cache or offline. Check that sleeping Machi, launch, profile selection and Browse games are accessible, then reconnect and retry. The library should stay in place as covers arrive.
 - Switch covers quickly with the thumbnails or a horizontal swipe. Check the game title, profile, Play target and details, then pause and resume. Try a long profile list with the wheel and keyboard.
 - Browse games, hover a tile, open details and go back. Check search, recent games, refresh and Back to top. Try Snow, Mono, Reduce motion, Performance mode and minimizing to the tray on Home and About.
+
+Game Details loads on first use and borrows the decoded gallery from the shared experience model. The centre image widens as you drag. Reversing a move preserves the position and speed of the strip. To check the preview, open a game from Home and try the following.
+
+- Move through the gallery using the arrows, a horizontal drag, a horizontal swipe or Shift + wheel. With a gallery button focused, use Left and Right. Expand the image and restore it. Try a game with a single image and retry when artwork is unavailable.
+- Choose a launch profile, pin the game and set a rating. Reopen the page to check the saved rating. Select the same star to clear it.
+- Open Servers. Compare the sort options, toggle Exclude full servers and check Refresh. Show All gives the list its own scroll area and loads additional results near the end. Check that full instances cannot be joined and that Back restores the library position.
 
 Headless tests check the trajectories and rendered controls. Collect cold and warm frame times on a high-refresh Windows display before choosing a renderer for later screens. At 240 Hz each frame has about 4.17 ms.
 

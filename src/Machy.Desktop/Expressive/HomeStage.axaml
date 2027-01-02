@@ -3,7 +3,7 @@
              xmlns:vm="using:Machy.Desktop.ViewModels" x:Class="Machy.Desktop.Expressive.HomeStage"
              x:DataType="vm:MainViewModel">
   <UserControl.Styles>
-    <StyleInclude Source="/Expressive/HomeStyles.axaml"/>
+    <StyleInclude Source="/Expressive/ActionStyles.axaml"/>
   </UserControl.Styles>
   <Grid RowDefinitions="*,64" RowSpacing="18" Margin="0,0,0,24">
     <Border Name="Panel" ClipToBounds="True" Background="{DynamicResource ExpressiveSurface}">

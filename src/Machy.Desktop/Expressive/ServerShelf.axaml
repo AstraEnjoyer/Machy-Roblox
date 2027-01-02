@@ -1,0 +1,137 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="using:Machy.Desktop.Views" xmlns:vm="using:Machy.Desktop.ViewModels"
+             x:Class="Machy.Desktop.Expressive.ServerShelf" x:DataType="vm:ServerBrowserModel">
+  <UserControl.Styles>
+    <Style Selector="Button.sort, Button.tonal.tools">
+      <Setter Property="Height" Value="42"/>
+      <Setter Property="CornerRadius" Value="21"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Padding" Value="16,0"/>
+    </Style>
+    <Style Selector="Button.sort">
+      <Setter Property="MinWidth" Value="130"/>
+      <Setter Property="Padding" Value="8,0"/>
+      <Setter Property="Background" Value="{DynamicResource ExpressiveSurface}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="7"/>
+    </Style>
+    <Style Selector="Button.sort.first"><Setter Property="CornerRadius" Value="21,7,7,21"/></Style>
+    <Style Selector="Button.sort.last"><Setter Property="CornerRadius" Value="7,21,21,7"/></Style>
+    <Style Selector="Button.sort:pointerover">
+      <Setter Property="Background" Value="{DynamicResource ExpressiveSecondaryContainer}"/>
+    </Style>
+    <Style Selector="Button.sort.selected">
+      <Setter Property="CornerRadius" Value="21"/>
+      <Setter Property="Background" Value="{DynamicResource ExpressivePrimaryContainer}"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="Button.sort:focus-visible">
+      <Setter Property="BorderBrush" Value="{DynamicResource Ink}"/>
+    </Style>
+    <Style Selector="Button.sort v|Glyph">
+      <Setter Property="IsVisible" Value="False"/>
+      <Setter Property="Width" Value="15"/><Setter Property="Height" Value="15"/>
+    </Style>
+    <Style Selector="Button.sort.selected v|Glyph"><Setter Property="IsVisible" Value="True"/></Style>
+    <Style Selector="Window.motion Button.sort">
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.16"/>
+          <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.21" Easing="CubicEaseOut"/>
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.13"/>
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button.tonal.joinServer">
+      <Setter Property="Height" Value="44"/>
+      <Setter Property="MinWidth" Value="84"/>
+      <Setter Property="CornerRadius" Value="16"/>
+      <Setter Property="Background" Value="{DynamicResource ExpressivePrimaryContainer}"/>
+    </Style>
+    <Style Selector="Button.tonal.joinServer:pointerover">
+      <Setter Property="Background" Value="{DynamicResource CoverAction}"/>
+      <Setter Property="Foreground" Value="{DynamicResource CoverInk}"/>
+    </Style>
+    <Style Selector="Button.tonal.joinServer:focus-visible:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource CoverInk}"/>
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Spacing="12">
+    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+      <TextBlock Text="Public servers" FontSize="25" FontWeight="Bold" LetterSpacing="-.6" VerticalAlignment="Center"/>
+      <Button Grid.Column="1" Classes="tonal tools" Command="{Binding RefreshCommand}" AutomationProperties.Name="Refresh servers">
+        <StackPanel Orientation="Horizontal" Spacing="7">
+          <v:Glyph Kind="Refresh" Width="17" Height="17"/><TextBlock Text="Refresh" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Button>
+      <Button Grid.Column="2" Name="All" Classes="tonal tools" Content="{Binding ToggleLabel}" Command="{Binding ToggleCommand}"/>
+    </Grid>
+    <WrapPanel ItemSpacing="20" LineSpacing="8">
+      <StackPanel Name="Sort" Orientation="Horizontal" Spacing="4" ToolTip.Tip="Best ping compares reported latency across loaded servers."/>
+      <CheckBox Name="Filter" Content="Exclude full servers" IsChecked="{Binding ExcludeFull}" VerticalAlignment="Center"/>
+    </WrapPanel>
+    <Border CornerRadius="22" Background="{DynamicResource ExpressiveSurface}" Padding="18,14"
+            IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <v:Glyph Kind="Pulse" Foreground="{DynamicResource Accent}"/>
+        <v:RollingText Text="{Binding Status}" VerticalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+    <Grid Margin="-5,0">
+      <ScrollViewer Name="List" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding Visible}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="{Binding Columns}"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ServerRow">
+              <Border Classes="instance" Margin="5" CornerRadius="30" Padding="14" Background="{DynamicResource ExpressiveSurface}"
+                      EffectiveViewportChanged="RevealCard">
+                <StackPanel Spacing="14">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border Background="{DynamicResource ExpressiveSecondaryContainer}" CornerRadius="16" Width="46" Height="46">
+                      <v:Glyph Kind="Friends" Foreground="{DynamicResource Ink}" Width="23" Height="23"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Population}" FontWeight="Bold" FontSize="18"/>
+                      <TextBlock Classes="sub" Text="{Binding Performance}" FontSize="13" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Performance}"/>
+                    </StackPanel>
+                  </Grid>
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <StackPanel Spacing="8" VerticalAlignment="Center" IsVisible="{Binding !HasPortraits}">
+                      <ProgressBar Value="{Binding Server.Playing}" Maximum="{Binding Server.MaxPlayers}" Height="6" MinWidth="0"
+                                   Foreground="{DynamicResource Accent}" Background="{DynamicResource ExpressiveSecondaryContainer}"/>
+                      <TextBlock Classes="sub" Text="{Binding Spots}" FontSize="13"/>
+                    </StackPanel>
+                    <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" IsVisible="{Binding HasPortraits}" ToolTip.Tip="{Binding Spots}">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <ItemsControl ItemsSource="{Binding Tokens}">
+                          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="-5"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                              <Border CornerRadius="17" Width="34" Height="34" ClipToBounds="True" Background="{DynamicResource ExpressiveSecondaryContainer}">
+                                <Grid>
+                                  <v:Skeleton IsVisible="{Binding #Portrait.Source, Converter={x:Static ObjectConverters.IsNull}}"/>
+                                  <v:PreviewImage Name="Portrait" PlayerToken="{Binding}" Stretch="UniformToFill"/>
+                                </Grid>
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Classes="sub" Text="{Binding Remaining}" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Viewbox>
+                    <Button Grid.Column="1" Classes="tonal joinServer" IsEnabled="{Binding Available}" Content="{Binding Action}"
+                            Command="{Binding Join}" AutomationProperties.HelpText="{Binding Population}"/>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+      <v:ScrollEdges/>
+    </Grid>
+  </StackPanel>
+</UserControl>

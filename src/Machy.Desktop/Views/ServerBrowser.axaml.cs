@@ -7,21 +7,33 @@ namespace Machy.Desktop.Views;
 
 public partial class ServerBrowser : UserControl
 {
-    private readonly WheelMotion _scroll;
-    private ServerBrowserModel? _browser;
     public ServerBrowser()
     {
         InitializeComponent();
-        DataContextChanged += (_, _) => Attach(DataContext as ServerBrowserModel);
-        Loaded += (_, _) => Attach(DataContext as ServerBrowserModel);
-        Unloaded += (_, _) => Attach(null);
-        SizeChanged += (_, _) => LayoutCards();
-        _scroll = new WheelMotion(List, () => _browser?.Expanded == true &&
-            TopLevel.GetTopLevel(this) is MainWindow window && window.Classes.Contains("motion"));
-        List.ScrollChanged += async (_, e) =>
+        _ = new ServerListBehavior(List);
+    }
+}
+
+// Both presentations use the same paging threshold and independent scrolling
+// only after the user has expanded the list.
+internal sealed class ServerListBehavior
+{
+    private readonly ScrollViewer _list;
+    private readonly WheelMotion _scroll;
+    private ServerBrowserModel? _browser;
+    internal ServerListBehavior(ScrollViewer list)
+    {
+        _list = list;
+        list.DataContextChanged += (_, _) => Attach(list.DataContext as ServerBrowserModel);
+        list.Loaded += (_, _) => Attach(list.DataContext as ServerBrowserModel);
+        list.Unloaded += (_, _) => Attach(null);
+        list.SizeChanged += (_, _) => LayoutCards();
+        _scroll = new WheelMotion(list, () => _browser?.Expanded == true &&
+            TopLevel.GetTopLevel(list) is MainWindow window && window.Classes.Contains("motion"));
+        _list.ScrollChanged += async (_, e) =>
         {
             if (_browser is { More: true } browser && e.OffsetDelta.Y > 0 &&
-                List.ScrollBarMaximum.Y - List.Offset.Y < 300)
+                _list.ScrollBarMaximum.Y - _list.Offset.Y < 300)
                 await browser.LoadAsync(true);
         };
     }
@@ -34,7 +46,7 @@ public partial class ServerBrowser : UserControl
         _browser = browser;
         if (browser == null) return;
         browser.PropertyChanged += Changed;
-        List.Offset = default;
+        _list.Offset = default;
         LayoutCards();
     }
 
@@ -44,7 +56,7 @@ public partial class ServerBrowser : UserControl
             or nameof(ServerBrowserModel.ExcludeFull))
         {
             _scroll.Stop();
-            List.Offset = default;
+            _list.Offset = default;
             LayoutCards();
         }
     }
@@ -52,8 +64,8 @@ public partial class ServerBrowser : UserControl
     private void LayoutCards()
     {
         if (_browser == null) return;
-        _browser.Columns = Bounds.Width >= 825 ? 3 : Bounds.Width >= 545 ? 2 : 1;
-        List.MaxHeight = _browser.Expanded ? 450 : double.PositiveInfinity;
-        List.VerticalScrollBarVisibility = _browser.Expanded ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
+        _browser.Columns = _list.Bounds.Width >= 835 ? 3 : _list.Bounds.Width >= 555 ? 2 : 1;
+        _list.MaxHeight = _browser.Expanded ? 450 : double.PositiveInfinity;
+        _list.VerticalScrollBarVisibility = _browser.Expanded ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
     }
 }
